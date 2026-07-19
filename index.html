@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: monospace, sans-serif;
+      overflow: hidden;
+    }
+
+    #timer {
+      text-wrap: balance;
+      font-size: 20vh;
+      text-align: center;
+      width: 100%;
+      gap: 4vmin; /* Dynamic spacing between the time blocks */
+    }
+
+    .time-block {
+      white-space: nowrap; /* Prevents a single block like "12d" from breaking internally */
+    }
+  </style>
+</head>
+<body>
+
+  <div id="timer">
+    <span class="time-block" id="days">00d</span>
+    <span class="time-block" id="hours">00h</span>
+    <span class="time-block" id="minutes">00m</span>
+    <span class="time-block" id="seconds">00s</span>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const targetParam = params.get('date');
+    const targetDate = targetParam ? new Date(targetParam).getTime() : NaN;
+
+    // Grab individual elements
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function updateTimer() {
+      if (!targetParam || isNaN(targetDate)) return;
+
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) return;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      const pad = (num) => num.toString().padStart(2, '0');
+      
+      // Update elements individually
+      daysEl.innerText = `${days}d`;
+      hoursEl.innerText = `${pad(hours)}h`;
+      minutesEl.innerText = `${pad(minutes)}m`;
+      secondsEl.innerText = `${pad(seconds)}s`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
