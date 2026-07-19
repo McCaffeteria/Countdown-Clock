@@ -122,6 +122,7 @@
     const params = new URLSearchParams(window.location.search);
     const targetParam = params.get('date');
     const targetDate = targetParam ? new Date(targetParam).getTime() : NaN;
+    // Example: ?date=2026-12-25T12:00:00-04:00
 
     // Grab individual elements
     const daysEl = document.getElementById('days');
